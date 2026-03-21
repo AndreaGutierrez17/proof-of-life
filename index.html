@@ -23,11 +23,15 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
   body {
     background: var(--cream);
     font-family: 'Jost', sans-serif;
     color: var(--ink);
-    overflow-x: hidden;
     cursor: none; /* Custom cursor fallback */
   }
 
@@ -754,6 +758,7 @@
 
   .ep-filter-row {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 32px;
     position: relative;
@@ -1114,7 +1119,12 @@
     color: var(--ink);
   }
 
-  /* ─── RESPONSIVE DESIGN (MOBILE) ─── */
+  /* ─── RESPONSIVE DESIGN (TABLET & MOBILE) ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 0 32px; }
+    .nav-links { gap: 24px; }
+  }
+
   @media (max-width: 900px) {
     .episodes-row, .values-section { grid-template-columns: 1fr; gap: 32px; }
     .hero, .about-hero { grid-template-columns: 1fr; min-height: auto; }
@@ -1126,6 +1136,7 @@
     .host-card:last-child { margin-top: 0; }
     .value-item { border-right: none; padding: 32px 0; border-bottom: 2px solid var(--ink); }
     .value-item:last-child { border-bottom: none; }
+    .logo-variants { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 768px) {
@@ -1133,34 +1144,49 @@
     .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
     .nav-title { font-size: 18px; text-align: center; }
 
-    .hero-left, .hero-right, .episodes-header, .episodes-grid, footer { padding-left: 24px; padding-right: 24px; }
-    .strip-inner { padding: 0 24px; }
-    .about-hero, .values-section { padding-left: 24px; padding-right: 24px; }
-    .hero-left { padding: 60px 24px; }
-    .hero-right { padding: 40px 24px; }
+    .hero-left, .hero-right, .episodes-header, .episodes-grid, footer { padding-left: 20px; padding-right: 20px; }
+    .strip-inner { padding: 0 20px; }
+    .about-hero, .values-section { padding-left: 20px; padding-right: 20px; }
+    .hero-left { padding: 48px 20px; }
+    .hero-right { padding: 40px 20px; overflow: hidden; }
     
-    .hero-headline { font-size: 42px; }
-    .page-title { font-size: 36px; }
+    .hero-headline { font-size: 40px; }
+    .page-title { font-size: 34px; }
     .hero-left::after, .hero-left::before { display: none; }
     .logo-frame { padding: 32px 24px; max-width: 100%; box-shadow: 4px 4px 0px rgba(193, 89, 60, 0.9), 8px 8px 0px rgba(212, 223, 208, 0.9); }
     .logo-wordmark { font-size: 28px; }
-    .logo-wordmark span { font-size: 16px; }
+    .logo-wordmark span { font-size: 14px; }
     .corner-deco { display: none; }
 
     .strip-header { flex-direction: column; gap: 16px; align-items: flex-start; }
-    .quote-band { padding: 40px 24px; }
-    .quote-text { font-size: 24px; }
-    .quote-band::before { left: 10px; top: -10px; font-size: 120px; }
+    .quote-band { padding: 40px 20px; }
+    .quote-text { font-size: 22px; }
+    .quote-band::before { left: 10px; top: -10px; font-size: 100px; }
     
     .episode-row { grid-template-columns: 1fr; gap: 8px; padding-bottom: 24px; }
     .ep-row-num { text-align: left; font-size: 28px; }
     .ep-row-title { font-size: 18px; }
-    .episode-row:hover { margin: 0 -24px; padding: 24px; }
-    .scroll-hint { position: relative; left: 0; bottom: 0; margin-top: 32px; }
+    .episode-row:hover { margin: 0 -20px; padding: 20px; background: var(--cream-dark); border-radius: 8px; }
+    .scroll-hint { display: none; }
 
     #sticky-player { width: 95%; padding: 12px 16px; bottom: -120px; flex-direction: row; }
     #sticky-player.visible { bottom: 16px; }
-    .player-ep-title { max-width: 180px; font-size: 14px; }
+    .player-ep-title { max-width: 160px; font-size: 14px; }
+    
+    /* Make buttons wrap */
+    .ep-filter-row { gap: 10px; }
+    .filter-btn { padding: 6px 14px; font-size: 10px; }
+    
+    /* Hero buttons layout */
+    .hero-cta-group { justify-content: center; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-headline { font-size: 36px; }
+    .page-title { font-size: 28px; }
+    .hero-cta-group { flex-direction: column; align-items: stretch; width: 100%; }
+    .hero-cta-group button { width: 100%; }
+    .nav-logo svg, .nav-logo img { width: 44px; height: 44px; }
   }
 </style>
 </head>
