@@ -1113,6 +1113,55 @@
     height: 24px;
     color: var(--ink);
   }
+
+  /* ─── RESPONSIVE DESIGN (MOBILE) ─── */
+  @media (max-width: 900px) {
+    .episodes-row, .values-section { grid-template-columns: 1fr; gap: 32px; }
+    .hero, .about-hero { grid-template-columns: 1fr; min-height: auto; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .episode-row { grid-template-columns: 60px 1fr; gap: 16px; }
+    .ep-row-right { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; }
+    .about-image-side { flex-direction: column; margin-top: 32px; }
+    .host-card:first-child { margin-bottom: 32px; }
+    .host-card:last-child { margin-top: 0; }
+    .value-item { border-right: none; padding: 32px 0; border-bottom: 2px solid var(--ink); }
+    .value-item:last-child { border-bottom: none; }
+  }
+
+  @media (max-width: 768px) {
+    nav { flex-direction: column; height: auto; padding: 16px 20px; gap: 16px; position: sticky; }
+    .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .nav-title { font-size: 18px; text-align: center; }
+
+    .hero-left, .hero-right, .episodes-header, .episodes-grid, footer { padding-left: 24px; padding-right: 24px; }
+    .strip-inner { padding: 0 24px; }
+    .about-hero, .values-section { padding-left: 24px; padding-right: 24px; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { padding: 40px 24px; }
+    
+    .hero-headline { font-size: 42px; }
+    .page-title { font-size: 36px; }
+    .hero-left::after, .hero-left::before { display: none; }
+    .logo-frame { padding: 32px 24px; max-width: 100%; box-shadow: 4px 4px 0px rgba(193, 89, 60, 0.9), 8px 8px 0px rgba(212, 223, 208, 0.9); }
+    .logo-wordmark { font-size: 28px; }
+    .logo-wordmark span { font-size: 16px; }
+    .corner-deco { display: none; }
+
+    .strip-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .quote-band { padding: 40px 24px; }
+    .quote-text { font-size: 24px; }
+    .quote-band::before { left: 10px; top: -10px; font-size: 120px; }
+    
+    .episode-row { grid-template-columns: 1fr; gap: 8px; padding-bottom: 24px; }
+    .ep-row-num { text-align: left; font-size: 28px; }
+    .ep-row-title { font-size: 18px; }
+    .episode-row:hover { margin: 0 -24px; padding: 24px; }
+    .scroll-hint { position: relative; left: 0; bottom: 0; margin-top: 32px; }
+
+    #sticky-player { width: 95%; padding: 12px 16px; bottom: -120px; flex-direction: row; }
+    #sticky-player.visible { bottom: 16px; }
+    .player-ep-title { max-width: 180px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
